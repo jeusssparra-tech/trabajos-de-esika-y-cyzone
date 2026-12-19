@@ -170,6 +170,12 @@ CORS_ALLOWED_ORIGINS = config(
     cast=lambda v: [s.strip() for s in v.split(',') if s.strip()],
 )
 
+CSRF_TRUSTED_ORIGINS = config(
+    'CSRF_TRUSTED_ORIGINS',
+    default='https://inventario-de-esika.onrender.com,https://jeusssparra-tech.github.io',
+    cast=lambda v: [s.strip() for s in v.split(',') if s.strip()],
+)
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
