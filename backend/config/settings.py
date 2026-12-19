@@ -26,7 +26,11 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-0fk6^@=c4mjv8n2hecaow
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=lambda v: [s.strip() for s in v.split(',')])
+ALLOWED_HOSTS = config(
+    'ALLOWED_HOSTS',
+    default='inventario-de-esika.onrender.com,localhost,127.0.0.1',
+    cast=lambda v: [s.strip() for s in v.split(',') if s.strip()],
+)
 
 
 # Application definition
@@ -88,7 +92,7 @@ DATABASES = {
         'USER': config('DB_USER'),
         'PASSWORD': config('DB_PASSWORD'),
         'HOST': config('DB_HOST', default='127.0.0.1'),
-        'PORT': config('DB_PORT', default='3308')
+        'PORT': config('DB_PORT', default='3308'),
     }
 }
 
@@ -146,11 +150,14 @@ REST_FRAMEWORK = {
 }
 
 # CORS: permite que el frontend (servido en otro puerto/origen) consuma la API.
-# En desarrollo se permiten los origenes locales tipicos. Ajusta en produccion.
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
-    default='http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000',
-    cast=lambda v: [s.strip() for s in v.split(',')],
+    default=(
+        'https://jeusssparra-tech.github.io,'
+        'http://localhost:5500,http://127.0.0.1:5500,'
+        'http://localhost:3000,http://127.0.0.1:3000'
+    ),
+    cast=lambda v: [s.strip() for s in v.split(',') if s.strip()],
 )
 
 
