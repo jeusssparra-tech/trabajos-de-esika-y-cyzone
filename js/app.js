@@ -1,6 +1,6 @@
 'use strict';
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+const API_BASE_URL = 'https://inventario-de-esika.onrender.com/api';
 
 const grid = document.getElementById('productosGrid');
 const statusBox = document.getElementById('apiStatus');
